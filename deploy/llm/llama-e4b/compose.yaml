@@ -1,0 +1,26 @@
+# Deployed copy — lives at /srv/llm/llama-e4b/compose.yaml on gpu-host
+# The light daily brain: fully VRAM-resident (toggle forge off for max speed).
+services:
+  llama-e4b:
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda
+    container_name: llama-e4b
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - /srv/llm/models:/models:ro
+    command: >
+      -m /models/gemma-4-e4b-it-Q4_K_M.gguf
+      --mmproj /models/mmproj-gemma-4-e4b-it-f16.gguf
+      --host 0.0.0.0 --port 8080
+      -ngl 99 -fa on -c 8192
+      --cache-type-k q8_0 --cache-type-v q8_0
+      --jinja
+      --chat-template-kwargs '{"enable_thinking": false}'
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

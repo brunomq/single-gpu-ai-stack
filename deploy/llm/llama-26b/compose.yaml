@@ -1,0 +1,28 @@
+# Deployed copy — lives at /srv/llm/llama-26b/compose.yaml on gpu-host
+# The MoE gemma: attention on GPU, experts on CPU (mmap-streamed from NVMe).
+# Toggle-on-demand via dashboard (restart: "no" by design).
+services:
+  llama-26b:
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda
+    container_name: llama-26b
+    restart: "no"
+    ports:
+      - "8081:8080"
+    volumes:
+      - /srv/llm/models:/models:ro
+    command: >
+      -m /models/gemma-4-26b-a4b-it-Q4_K_M.gguf
+      --mmproj /models/mmproj-gemma-4-26b-a4b-it-f16.gguf
+      --host 0.0.0.0 --port 8080
+      -ngl 99 -ot exps=CPU
+      -fa on -c 8192
+      --cache-type-k q8_0 --cache-type-v q8_0
+      --jinja
+      --chat-template-kwargs '{"enable_thinking": false}'
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

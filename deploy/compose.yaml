@@ -1,0 +1,28 @@
+# Deployed copy — lives at /srv/forge/compose.yaml on gpu-host (192.168.1.10)
+# Image: community build of the official upstream docker/Dockerfile (neo branch).
+services:
+  forge:
+    image: oromis995/sd-forge-neo-nvidia:latest
+    container_name: forge-neo
+    # VRAM-guard doctrine: parked by design, dashboard starts it on demand.
+    restart: "no"
+    ports:
+      - "7860:7860"
+    environment:
+      # --enable-insecure-extension-access: A1111/Forge gates the Extensions tab
+      # (install from URL / uninstall) behind this flag. Without it the UI says
+      # "Extension access is disabled by command line flag". Inside a container
+      # this is safe: extensions write to the bind-mounted /srv/forge/extensions.
+      COMMANDLINE_ARGS: "--api --enable-insecure-extension-access"
+    volumes:
+      - /srv/forge/models:/home/forge/sd-webui/models
+      - /srv/forge/output:/home/forge/sd-webui/output
+      - /srv/forge/extensions:/home/forge/sd-webui/extensions
+      - /srv/forge/config:/home/forge/sd-webui/config
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

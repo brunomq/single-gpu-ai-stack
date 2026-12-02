@@ -1,0 +1,19 @@
+# Deployed copy — lives at /srv/tts/kokoro/compose.yaml on gpu-host
+# GPU image: the voice lane runs one service at a time (dashboard toggles).
+services:
+  kokoro:
+    image: ghcr.io/remsky/kokoro-fastapi-gpu:v0.10.0
+    container_name: kokoro-tts
+    restart: "no"
+    ports:
+      - "8880:8880"
+    environment:
+      - API_LOG_LEVEL=WARNING
+      - DEVICE_TYPE=cuda
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

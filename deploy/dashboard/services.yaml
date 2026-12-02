@@ -1,0 +1,50 @@
+# Local AI Dashboard — gpu-host server edition
+# Edit ports/containers here, never in app.py.
+dashboard:
+  host: "0.0.0.0"
+  port: 8888
+  poll_seconds: 5
+  debug: false
+services:
+  - id: "forge"
+    name: "SD Forge Neo — Klein + Illustrious"
+    container: "forge-neo"
+    health_urls:
+      - "http://127.0.0.1:7860/"
+    web_url: "http://192.168.1.10:7860"
+  - id: "kokoro"
+    name: "Kokoro-82M TTS"
+    container: "kokoro-tts"
+    health_urls:
+      - "http://127.0.0.1:8880/health"
+    web_url: "http://192.168.1.10:8880/web"
+  - id: "qwen"
+    name: "Qwen3-TTS 0.6B CustomVoice"
+    container: "qwen-tts"
+    health_urls:
+      - "http://127.0.0.1:8881/health"
+    web_url: "http://192.168.1.10:8881"
+  - id: "chatterbox"
+    name: "Chatterbox-Turbo 350M — experimental"
+    container: "chatterbox-tts"
+    health_urls:
+      - "http://127.0.0.1:8882/health"
+    web_url: "http://192.168.1.10:8882"
+  - id: "inkling"
+    name: "Inkling 2 Mini SQ-10 — Strata"
+    container: "strata-inkling"
+    health_urls:
+      - "http://127.0.0.1:8001/health"
+    web_url: "http://192.168.1.10:8001"
+  - id: "gemma-e4b"
+    name: "Gemma 4 E4B IT — daily"
+    container: "llama-e4b"
+    health_urls:
+      - "http://127.0.0.1:8080/health"
+    web_url: "http://192.168.1.10:8080"
+  - id: "gemma-26b"
+    name: "Gemma 4 26B IT — llama.cpp"
+    container: "llama-26b"
+    health_urls:
+      - "http://127.0.0.1:8081/health"
+    web_url: "http://192.168.1.10:8081"

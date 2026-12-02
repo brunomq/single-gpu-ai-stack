@@ -1,0 +1,19 @@
+# Deployed copy — lives at /srv/tts/qwen/compose.yaml on gpu-host
+services:
+  qwen-tts:
+    build: .
+    container_name: qwen-tts
+    restart: "no"
+    ports:
+      - "8881:8881"
+    volumes:
+      - /srv/tts/qwen/hf:/models/hf
+    environment:
+      - HF_HOME=/models/hf
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

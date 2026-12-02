@@ -1,0 +1,39 @@
+# Deployed copy — lives at /srv/llm/strata/compose.yaml on gpu-host
+# Heavy brain: toggle-on-demand via dashboard (restart: "no" by design).
+# API key lives in /srv/llm/strata/.env (STRATA_API_KEY).
+services:
+  strata-inkling:
+    image: ghcr.io/niko1221/strata:0.2.22-cuda13
+    container_name: strata-inkling
+    restart: "no"
+    ports:
+      - "8001:8080"
+    env_file:
+      - .env
+    environment:
+      - FAMILY=inkling-2-mini
+      - MODEL=SQ-10
+      # NOTE: no MODEL_PATH — Strata must manage the install for vision to work
+      # (custom MODEL_PATH = read-only folder = vision shard never attaches).
+      # First start downloads pack+shard+DFlash2 (~11.1G) into /data; wait for
+      # "(healthy)" before sending requests.
+      - STRATA_BIND=0.0.0.0
+      - CONTEXT=32k
+      - KV=q4_0
+      - VISION=on
+      - DRAFTING=auto
+      - PARALLEL=1
+    volumes:
+      - /srv/llm/strata-data:/data
+      - /srv/llm/models:/models:ro
+    ulimits:
+      memlock: -1
+    shm_size: 2g
+    stop_grace_period: 120s
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

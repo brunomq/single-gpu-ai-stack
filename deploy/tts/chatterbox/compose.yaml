@@ -1,0 +1,19 @@
+# Deployed copy — lives at /srv/tts/chatterbox/compose.yaml on gpu-host
+services:
+  chatterbox:
+    build: .
+    container_name: chatterbox-tts
+    restart: "no"
+    ports:
+      - "8882:8882"
+    volumes:
+      - /srv/tts/chatterbox/hf:/models/hf
+    environment:
+      - HF_HOME=/models/hf
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
