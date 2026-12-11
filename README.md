@@ -1,5 +1,7 @@
 # Single-GPU AI Stack — self-hosted AI services on one 8 GB GPU
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Last commit](https://img.shields.io/github/last-commit/brunomq/single-gpu-ai-stack)](https://github.com/brunomq/single-gpu-ai-stack/commits/master) ![Linux](https://img.shields.io/badge/platform-Linux-yellow)
+
 Turning a laptop (Arch Linux, RTX 3070 Laptop 8 GB, btrfs-on-LUKS) into a small GPU
 inference server running [sd-webui-forge-classic (neo)](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo),
 seven containerised services, and a dashboard control plane — deployed as code with
@@ -33,6 +35,8 @@ deploy/
   tts/                       Kokoro, Qwen3-TTS, Chatterbox
 docs/
   services.md                agent handbook: access, per-service usage, gotchas
+  benchmarks.md              measured VRAM + cold-start table (see scripts/benchmark.sh)
+  remote-access.md           phone/laptop access over Tailscale, LAN-only
 ```
 
 ## How it works
