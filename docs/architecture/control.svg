@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="431" viewBox="0 0 800 431" font-family="Arial, sans-serif" role="img">
+<title>Seven services, one GPU</title>
+<defs><marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#9cb6ce"/></marker></defs>
+<rect x="1" y="1" width="798" height="429" rx="12" fill="#0c1625" stroke="#30435a"/>
+<text x="26" y="37" text-anchor="start" font-size="23" fill="#f3f8ff" font-weight="700">Seven services, one GPU</text>
+<text x="774" y="36" text-anchor="end" font-size="14" fill="#62deca" font-weight="700">SINGLE GPU   /   CONTROL</text>
+<g>
+<rect x="24" y="66" width="224" height="70" rx="12" fill="#162d49" stroke="#94bfff"/>
+<text x="136.0" y="94" text-anchor="middle" font-size="19" fill="#94bfff" font-weight="700">Browser</text>
+<text x="136.0" y="118" text-anchor="middle" font-size="16" fill="#b9ccdf" font-weight="400">Polls /api/status</text>
+</g>
+<path d="M248 101H287" stroke="#9cb6ce" fill="none" stroke-width="2" marker-end="url(#tip)"/>
+<g>
+<rect x="288" y="66" width="488" height="70" rx="12" fill="#103337" stroke="#62deca"/>
+<text x="532.0" y="94" text-anchor="middle" font-size="19" fill="#62deca" font-weight="700">Flask dashboard   :8888</text>
+<text x="532.0" y="118" text-anchor="middle" font-size="16" fill="#b9ccdf" font-weight="400">Health checks and Docker start / stop</text>
+</g>
+<path d="M532 136V158H136" stroke="#9cb6ce" fill="none" stroke-width="2"/>
+<path d="M532 158H664" stroke="#9cb6ce" fill="none" stroke-width="2"/>
+<path d="M136 158v21" stroke="#9cb6ce" fill="none" stroke-width="2" marker-end="url(#tip)"/>
+<path d="M400 158v21" stroke="#9cb6ce" fill="none" stroke-width="2" marker-end="url(#tip)"/>
+<path d="M664 158v21" stroke="#9cb6ce" fill="none" stroke-width="2" marker-end="url(#tip)"/>
+<g>
+<rect x="24" y="180" width="224" height="70" rx="12" fill="#292640" stroke="#c2adff"/>
+<text x="136.0" y="208" text-anchor="middle" font-size="19" fill="#c2adff" font-weight="700">Language models</text>
+<text x="136.0" y="232" text-anchor="middle" font-size="16" fill="#b9ccdf" font-weight="400">Gemma × 2 and Inkling</text>
+</g>
+<g>
+<rect x="288" y="180" width="224" height="70" rx="12" fill="#292640" stroke="#c2adff"/>
+<text x="400.0" y="208" text-anchor="middle" font-size="19" fill="#c2adff" font-weight="700">Speech</text>
+<text x="400.0" y="232" text-anchor="middle" font-size="16" fill="#b9ccdf" font-weight="400">Kokoro, Qwen, Chatterbox</text>
+</g>
+<g>
+<rect x="552" y="180" width="224" height="70" rx="12" fill="#292640" stroke="#c2adff"/>
+<text x="664.0" y="208" text-anchor="middle" font-size="19" fill="#c2adff" font-weight="700">Images</text>
+<text x="664.0" y="232" text-anchor="middle" font-size="16" fill="#b9ccdf" font-weight="400">Forge Neo</text>
+</g>
+<path d="M136 250V272H664V250M400 250V272" stroke="#9cb6ce" fill="none" stroke-width="2"/>
+<path d="M400 272V293" stroke="#9cb6ce" fill="none" stroke-width="2" marker-end="url(#tip)"/>
+<g>
+<rect x="24" y="294" width="752" height="70" rx="12" fill="#342b24" stroke="#ffca80"/>
+<text x="400.0" y="322" text-anchor="middle" font-size="19" fill="#ffca80" font-weight="700">Shared NVIDIA RTX 3070 Laptop GPU</text>
+<text x="400.0" y="346" text-anchor="middle" font-size="16" fill="#b9ccdf" font-weight="400">8 GB VRAM across all containers</text>
+</g>
+<text x="400" y="403" text-anchor="middle" font-size="17" fill="#ffe0b0" font-weight="400">Manual scheduling: stop the current heavy workload before starting another.</text>
+</svg>
