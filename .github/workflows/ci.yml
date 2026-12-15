@@ -1,0 +1,29 @@
+# CI: validate YAML manifests + shell scripts on every push/PR to master.
+name: ci
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PyYAML
+        run: pip install pyyaml
+      - name: Validate YAML (multi-document safe)
+        run: python -c "import pathlib, yaml; files=[p for p in pathlib.Path('deploy').rglob('*.y*ml')]; [list(yaml.safe_load_all(p.read_text(encoding='utf-8'))) for p in files]; print('yaml ok:', len(files), 'files')"
+      - name: Shell syntax check
+        run: for f in scripts/*.sh; do bash -n "$f" && echo "ok $f"; done
+  lint-scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ShellCheck (errors only)
+        run: shellcheck -S error scripts/*.sh

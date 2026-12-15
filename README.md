@@ -1,6 +1,6 @@
 # Single-GPU AI Stack — self-hosted AI services on one 8 GB GPU
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Last commit](https://img.shields.io/github/last-commit/brunomq/single-gpu-ai-stack)](https://github.com/brunomq/single-gpu-ai-stack/commits/master) ![Linux](https://img.shields.io/badge/platform-Linux-yellow)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Last commit](https://img.shields.io/github/last-commit/brunomq/single-gpu-ai-stack)](https://github.com/brunomq/single-gpu-ai-stack/commits/master) [![CI](https://github.com/brunomq/single-gpu-ai-stack/actions/workflows/ci.yml/badge.svg)](https://github.com/brunomq/single-gpu-ai-stack/actions/workflows/ci.yml) ![Linux](https://img.shields.io/badge/platform-Linux-yellow)
 
 Turning a laptop (Arch Linux, RTX 3070 Laptop 8 GB, btrfs-on-LUKS) into a small GPU
 inference server running [sd-webui-forge-classic (neo)](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo),
@@ -16,6 +16,8 @@ an upgrade path to GitOps.
 - **Services:** Forge (images) · Kokoro + Qwen3-TTS + Chatterbox (voice + cloning) ·
   Inkling 2 Mini via Strata · Gemma 4 E4B/26B via
   llama.cpp · dashboard at `:8888` (one-at-a-time GPU toggles)
+
+Known limits and reasoning: [`docs/trade-offs.md`](docs/trade-offs.md).
 
 ## The core constraint
 
@@ -37,6 +39,27 @@ docs/
   services.md                agent handbook: access, per-service usage, gotchas
   benchmarks.md              measured VRAM + cold-start table (see scripts/benchmark.sh)
   remote-access.md           phone/laptop access over Tailscale, LAN-only
+  trade-offs.md              limitations, honest notes on what it is not
+```
+
+## Architecture
+
+```mermaid
+flowchart LR
+    B["Browser"] --> D["Dashboard :8888<br/>Flask + services.yaml"]
+    D -->|"health probe + SSE cards"| SVC
+    D -->|"start / stop"| SVC
+    D -.->|"exclusive-group guard:<br/>stop siblings first"| TTS
+
+    subgraph GPU["RTX 3070 Laptop — 8 GB VRAM · one heavy model at a time"]
+        SVC["Docker containers<br/>restart: #quot;no#quot; — parked until asked"]
+        SVC --> LLM["llama.cpp<br/>Gemma 4 E4B :8080<br/>Gemma 4 26B :8081"]
+        SVC --> STR["Strata<br/>Inkling 2 Mini :8001"]
+        SVC --> TTS["TTS group<br/>Kokoro :8880<br/>Qwen3-TTS :8881<br/>Chatterbox :8882"]
+        SVC --> FORGE["Forge image UI :7860"]
+    end
+
+    DATA[("/srv — btrfs subvolumes<br/>models, outputs, app data")] --- SVC
 ```
 
 ## How it works
