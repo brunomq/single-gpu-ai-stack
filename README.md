@@ -17,6 +17,12 @@ an upgrade path to GitOps.
   Inkling 2 Mini via Strata · Gemma 4 E4B/26B via
   llama.cpp · dashboard at `:8888` (one-at-a-time GPU toggles)
 
+
+![Dashboard screenshot](docs/dashboard.jpg)
+
+*The `deploy/dashboard` control plane from a local run (three health ports
+stubbed so Kokoro, Gemma 4 E4B and Inkling show as running).*
+
 Known limits and reasoning: [`docs/trade-offs.md`](docs/trade-offs.md).
 
 ## The core constraint
